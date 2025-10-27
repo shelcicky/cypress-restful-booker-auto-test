@@ -77,3 +77,13 @@ Cypress.Commands.add("partialUpdateBooking", (id, payload) => {
         }).then(response => response)
     })
 })
+
+Cypress.Commands.add("deleteBooking", (id, payload) => {
+    cy.createAuthToken().then(token => {
+        cy.request({
+            method: "DELETE",
+            url: `/booking/${id}`,
+            headers: { Cookie: `token=${token}`}
+        }).then(response => response)
+    })
+})

@@ -3,7 +3,7 @@
 import "../support/commands"
 import { mergeObjects } from "../support/helpers/mergeObjects"
 
-describe('Should validate bookins', () => {
+describe('Should validate successfully CRUD operations on booking APIs', () => {
     const bookingdates = {}
 
     before(() => {
@@ -108,6 +108,24 @@ describe('Should validate bookins', () => {
                     cy.partialUpdateBooking(bookingid, partialUpdatePayload)
                         .its("body")
                         .should("deep.equal", totalUpdatedBookingPayload)
+                })
+        })
+    })
+
+    it("Should delete booking by id", () => {
+        cy.get("@bookingModel").then(bookingModel => {
+            const payload = mergeObjects({
+                firstname: "Mia",
+                lastname: "Davis",
+                bookingdates
+            }, bookingModel)
+
+            cy.createBooking(payload)
+                .its("body.bookingid")
+                .then(bookingid => {
+                    cy.deleteBooking(bookingid)
+                        .its("status")
+                        .should("be.equal", 201) // I do not agree with this status code!
                 })
         })
     })
