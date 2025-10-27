@@ -1,14 +1,7 @@
 /// <reference types="cypress" />
 // ***********************************************
-// This example commands.js shows you how to
-// create various custom commands and overwrite
-// existing commands.
-//
-// For more comprehensive examples of custom
-// commands please read more here:
 // https://on.cypress.io/custom-commands
 // ***********************************************
-//
 //
 // -- This is a parent command --
 // Cypress.Commands.add('login', (email, password) => { ... })
@@ -55,7 +48,7 @@ Cypress.Commands.add('getBooking', () => {
     }).then(response => response)
 })
 
-Cypress.Commands.add('getBookingById', (id) => {
+Cypress.Commands.add("getBookingById", (id) => {
     cy.request({
         method: "GET",
         url: `/booking/${id}`,
@@ -63,7 +56,7 @@ Cypress.Commands.add('getBookingById', (id) => {
     }).then(response => response)
 })
 
-Cypress.Commands.add('updateBooking', (id, payload) => {
+Cypress.Commands.add("updateBooking", (id, payload) => {
     cy.createAuthToken().then(token => {
         cy.request({
             method: "PUT",

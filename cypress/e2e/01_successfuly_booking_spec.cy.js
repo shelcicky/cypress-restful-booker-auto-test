@@ -1,7 +1,7 @@
 /// <reference types="cypress" />
 
 import "../support/commands"
-import {buildBooking} from "../support/factories/bookingFactory"
+import { mergeObjects } from "../support/helpers/mergeObjects"
 
 describe('Should validate bookins', () => {
     const bookingdates = {}
@@ -12,12 +12,18 @@ describe('Should validate bookins', () => {
         bookingdates.checkout = new Date(today.setDate(today.getDate() + 10)).toISOString().split('T')[0]
     })
 
+    beforeEach(() => {
+        cy.fixture("booking").as("bookingModel")
+    })
+
     it("Should create booking successfully", () => {
-        buildBooking({
-            firstname: "Joseph",
-            lastname: "Falcone",
-            bookingdates
-        }).then(payload => {
+        cy.get("@bookingModel").then(bookingModel => {
+            const payload = mergeObjects({
+                firstname: "Joseph",
+                lastname: "Falcone",
+                bookingdates
+            }, bookingModel)
+        
             cy.createBooking(payload)
                 .its("body.bookingid")
                 .should("be.a", "number")
@@ -25,54 +31,60 @@ describe('Should validate bookins', () => {
     })
 
     it("Should list created bookings", () => {
-        buildBooking({
+        cy.get("@bookingModel").then(bookingModel => {
+        const payload = mergeObjects({
             firstname: "Olivia",
             lastname: "Smith",
             bookingdates
-        })
-        .then((payload) => cy.createBooking(payload).its("body.bookingid"))
-        .then((bookingId) => {
+        }, bookingModel)
+        
+        cy.createBooking(payload).its("body.bookingid").then((bookingId) => {
             cy.getBooking()
-            .its("body")
-            .then((bookingList) => {
-                expect(bookingList.some(item => item.bookingid === bookingId)).to.be.true
+                .its("body")
+                .then((bookingList) => {
+                    expect(bookingList.some(item => item.bookingid === bookingId)).to.be.true
+                })
             })
         })
     })
 
-    it("Should get booking by id", () => {        
-        buildBooking({
-            firstname: "Charlotte",
-            lastname: "Johnson",
-            bookingdates
-        }).then(payload => {
+    it("Should get booking by id", () => {
+        cy.get("@bookingModel").then(bookingModel => {
+            const payload = mergeObjects({
+                firstname: "Charlotte",
+                lastname: "Johnson",
+                bookingdates
+            }, bookingModel)
+
             cy.createBooking(payload)
-            .its("body.bookingid")
-            .then(bookingid => {
-                cy.getBookingById(bookingid)
-                    .its("body")
-                    .should("deep.equal", payload)
-            })
+                .its("body.bookingid")
+                .then(bookingid => {
+                    cy.getBookingById(bookingid)
+                        .its("body")
+                        .should("deep.equal", payload)
+                })
         })
     })
 
-    it("Should update booking by id", () => {        
-        buildBooking({
-            firstname: "Amelia",
-            lastname: "Williams",
-            bookingdates
-        }).then(payload => {
+    it("Should update booking by id", () => {
+        cy.get("@bookingModel").then(bookingModel => {        
+            const payload = mergeObjects({
+                firstname: "Amelia",
+                lastname: "Williams",
+                bookingdates
+            }, bookingModel)
+
             cy.createBooking(payload)
-            .its('body.bookingid')
-            .then(bookingid => {
-                payload.totalprice = 315
-                payload.depositpaid = false
-                buildBooking(payload).then(updatedPayload => {
+                .its('body.bookingid')
+                .then(bookingid => {
+                    payload.totalprice = 315
+                    payload.depositpaid = false
+                    const updatedPayload = mergeObjects(payload, bookingModel)
+
                     cy.updateBooking(bookingid, updatedPayload)
                         .its("body")
                         .should("deep.equal", updatedPayload)
                 })
-            })
         })
     })
 })
