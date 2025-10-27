@@ -87,4 +87,28 @@ describe('Should validate bookins', () => {
                 })
         })
     })
+
+    it("Should make partial update on a booking by id", () => {  
+        cy.get("@bookingModel").then(bookingModel => {              
+            const payload = mergeObjects({
+                firstname: "Sophia",
+                lastname: "Jones",
+                bookingdates
+            }, bookingModel)
+
+            cy.createBooking(payload)
+                .its('body.bookingid')
+                .then(bookingid => {
+                    const partialUpdatePayload = {
+                        additionalneeds: "Large bowls on breakfast",
+                        lastname: "Turner"
+                    }
+                    
+                    const totalUpdatedBookingPayload = mergeObjects(payload, partialUpdatePayload)
+                    cy.partialUpdateBooking(bookingid, partialUpdatePayload)
+                        .its("body")
+                        .should("deep.equal", totalUpdatedBookingPayload)
+                })
+        })
+    })
 })

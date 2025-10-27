@@ -66,3 +66,14 @@ Cypress.Commands.add("updateBooking", (id, payload) => {
         }).then(response => response)
     })
 })
+
+Cypress.Commands.add("partialUpdateBooking", (id, payload) => {
+    cy.createAuthToken().then(token => {
+        cy.request({
+            method: "PATCH",
+            url: `/booking/${id}`,
+            body: payload,
+            headers: { "Content-Type": "application/json", Cookie: `token=${token}`}
+        }).then(response => response)
+    })
+})
