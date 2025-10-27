@@ -1,0 +1,11 @@
+{
+  "firstname": "DefaultName",
+  "lastname": "DefaultLast",
+  "totalprice": 100,
+  "depositpaid": true,
+  "bookingdates": {
+    "checkin": "2025-10-26",
+    "checkout": "2025-10-30"
+  },
+  "additionalneeds": "Extra pillows"
+}
