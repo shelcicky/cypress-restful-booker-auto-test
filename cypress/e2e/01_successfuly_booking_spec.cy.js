@@ -67,6 +67,64 @@ describe('Should validate successfully CRUD operations on booking APIs', () => {
         })
     })
 
+    it("Should get booking by firstname", () => {
+        cy.get("@bookingModel").then(bookingModel => {
+        const payload = buildBooking({
+            firstname: "Liam",
+            lastname: "Wilson",
+            bookingdates
+        }, bookingModel)
+        
+        cy.createBooking(payload).its("body.bookingid").then((bookingId) => {
+            const queryParam = {firstname: payload.firstname}
+            cy.getBookingByQueryParameter(queryParam)
+                .its("body")
+                .should((bookingList) => {
+                    expect(bookingList.some(item => item.bookingid === bookingId)).to.be.true
+                })
+            })
+        })
+    })
+
+    it("Should get booking by lastname", () => {
+        cy.get("@bookingModel").then(bookingModel => {
+        const payload = buildBooking({
+            firstname: "Noah",
+            lastname: "Taylor",
+            bookingdates
+        }, bookingModel)
+        
+        cy.createBooking(payload).its("body.bookingid").then((bookingId) => {
+            const queryParam = {firstname: payload.firstname}
+            cy.getBookingByQueryParameter(queryParam)
+                .its("body")
+                .should((bookingList) => {
+                    expect(bookingList.some(item => item.bookingid === bookingId)).to.be.true
+                })
+            })
+        })
+    })
+
+    it("Should get booking by firstname and lastname", () => {
+        cy.get("@bookingModel").then(bookingModel => {
+        const payload = buildBooking({
+            firstname: "Oliver",
+            lastname: "Lee",
+            bookingdates
+        }, bookingModel)
+        
+        cy.createBooking(payload).its("body.bookingid").then((bookingId) => {
+            const queryParam = {firstname: payload.firstname, lastname: payload.lastname}
+            cy.getBookingByQueryParameter(queryParam)
+                .its("body")
+                .should((bookingList) => {
+                    expect(bookingList.some(item => item.bookingid === bookingId)).to.be.true
+                })
+            })
+        })
+    })
+    
+
     it("Should update booking by id", () => {
         cy.get("@bookingModel").then(bookingModel => {        
             const payload = buildBooking({

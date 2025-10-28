@@ -56,6 +56,15 @@ Cypress.Commands.add("getBookingById", (id) => {
     }).then(response => response)
 })
 
+Cypress.Commands.add("getBookingByQueryParameter", (queryString) => {
+    cy.request({
+        method: "GET",
+        url: "/booking",
+        headers: { "Accept": "application/json"},
+        qs: queryString
+    }).then(response => response)
+})
+
 Cypress.Commands.add("updateBooking", (id, payload) => {
     cy.createAuthToken().then(token => {
         cy.request({
