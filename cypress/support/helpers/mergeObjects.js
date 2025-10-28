@@ -1,4 +1,4 @@
-export const mergeObjects = (firstObject, secondObject) => {
+export const mergeObjects = (firstObject = {}, secondObject = {}) => {
   return {
       ...firstObject,
       ...secondObject
