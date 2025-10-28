@@ -1,7 +1,8 @@
 /// <reference types="cypress" />
 
-import "../support/commands"
+import { buildBooking } from "../support/factories/bookingFactory"
 import { mergeObjects } from "../support/helpers/mergeObjects"
+
 
 describe('Should validate successfully CRUD operations on booking APIs', () => {
     const bookingdates = {}
@@ -18,12 +19,12 @@ describe('Should validate successfully CRUD operations on booking APIs', () => {
 
     it("Should create booking successfully", () => {
         cy.get("@bookingModel").then(bookingModel => {
-            const payload = mergeObjects({
+            const payload = buildBooking({
                 firstname: "Joseph",
                 lastname: "Falcone",
                 bookingdates
             }, bookingModel)
-        
+
             cy.createBooking(payload)
                 .its("body.bookingid")
                 .should("be.a", "number")
@@ -32,7 +33,7 @@ describe('Should validate successfully CRUD operations on booking APIs', () => {
 
     it("Should list created bookings", () => {
         cy.get("@bookingModel").then(bookingModel => {
-        const payload = mergeObjects({
+        const payload = buildBooking({
             firstname: "Olivia",
             lastname: "Smith",
             bookingdates
@@ -50,7 +51,7 @@ describe('Should validate successfully CRUD operations on booking APIs', () => {
 
     it("Should get booking by id", () => {
         cy.get("@bookingModel").then(bookingModel => {
-            const payload = mergeObjects({
+            const payload = buildBooking({
                 firstname: "Charlotte",
                 lastname: "Johnson",
                 bookingdates
@@ -68,7 +69,7 @@ describe('Should validate successfully CRUD operations on booking APIs', () => {
 
     it("Should update booking by id", () => {
         cy.get("@bookingModel").then(bookingModel => {        
-            const payload = mergeObjects({
+            const payload = buildBooking({
                 firstname: "Amelia",
                 lastname: "Williams",
                 bookingdates
@@ -79,7 +80,7 @@ describe('Should validate successfully CRUD operations on booking APIs', () => {
                 .then(bookingid => {
                     payload.totalprice = 315
                     payload.depositpaid = false
-                    const updatedPayload = mergeObjects(payload, bookingModel)
+                    const updatedPayload = buildBooking(payload, bookingModel)
 
                     cy.updateBooking(bookingid, updatedPayload)
                         .its("body")
@@ -90,7 +91,7 @@ describe('Should validate successfully CRUD operations on booking APIs', () => {
 
     it("Should make partial update on a booking by id", () => {  
         cy.get("@bookingModel").then(bookingModel => {              
-            const payload = mergeObjects({
+            const payload = buildBooking({
                 firstname: "Sophia",
                 lastname: "Jones",
                 bookingdates
@@ -114,7 +115,7 @@ describe('Should validate successfully CRUD operations on booking APIs', () => {
 
     it("Should delete booking by id", () => {
         cy.get("@bookingModel").then(bookingModel => {
-            const payload = mergeObjects({
+            const payload = buildBooking({
                 firstname: "Mia",
                 lastname: "Davis",
                 bookingdates
